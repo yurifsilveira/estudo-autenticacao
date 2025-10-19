@@ -1,2 +1,6 @@
 *.venv
 .env
+*.pem
+__pycache__/
+*.py[cod]
+*.db
