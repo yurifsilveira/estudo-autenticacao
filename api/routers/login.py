@@ -3,9 +3,9 @@ from fastapi.responses import RedirectResponse
 from sqlmodel import Session, select
 import hashlib
 
-from ..models import login
-from .auth import basic
-from ..config import core
+from models import login
+from routers.auth import basic
+from config import core
 
 router = APIRouter(
     prefix="/test"

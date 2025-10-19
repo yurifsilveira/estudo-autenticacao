@@ -1,1 +1,1 @@
-from . import jwt, basic
+from . import jwt, basic, oauth2
