@@ -10,8 +10,8 @@ from os import environ
 from sqlmodel import select, Session
 from typing import Annotated
 
-from ...config import core
-from ...models.login import User
+from config import core
+from models.login import User
 
 secret_password = environ["SECRET_JWT"]
 
@@ -116,7 +116,7 @@ def verify_token(token: str) -> bool:
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    return payload
+    return True
 
 router = APIRouter(
     prefix="/test/auth"
@@ -130,7 +130,7 @@ def auth_test_jwt(
     session: Session = Depends(core.get_session)    
     ):
     """
-    Devolve um token JWT.
+    Return JWT token if the user is authenticated.
 
     Parameters
     ------------
@@ -167,8 +167,7 @@ def auth_test_jwt(
     else:
 
         return not_authenticated()
-        
-
+    
 
 
 
