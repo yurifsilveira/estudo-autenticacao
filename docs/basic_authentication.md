@@ -21,7 +21,6 @@ Authorization: Basic <Base64(username:password)>
 
 ### Ilustração
 
-sequenceDiagram
 participant C as Cliente (Browser)
 participant S as Servidor
 
